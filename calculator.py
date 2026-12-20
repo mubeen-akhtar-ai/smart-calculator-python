@@ -43,7 +43,9 @@ def modulo(a, b):
     if b == 0:
         raise ZeroDivisionError("Cannot calculate modulo by zero.")
     return a % b
-
+def percentage_of(number, percentage):
+    """Return a percentage of a number. Example: 10% of 200 = 20."""
+    return number * percentage / 100
 
 OPERATIONS = {
     "+": add,
@@ -103,7 +105,7 @@ def main():
     print("        SMART CALCULATOR")
     print("=" * 42)
     print("Operations: +  -  *  /  **  %")
-    print("Commands: history | clear | ans | q\n")
+    print("Commands: percent | history | clear | ans | q\n")
 
     while True:
         first_input = input("Enter first number (or command): ").strip().lower()
@@ -116,13 +118,26 @@ def main():
             show_history(history)
             continue
 
-        if first_input == "clear":
-            history.clear()
-            last_answer = None
-            print("History cleared.\n")
+            if first_input == "clear":
+                history.clear()
+                last_answer = None
+                print("History cleared.\n")
+                continue
+        if first_input == "percent":
+            number = get_number("Enter the full number: ")
+            percentage = get_number("Enter the percentage: ")
+            result = percentage_of(number, percentage)
+            calculation = (
+                f"{format_number(percentage)}% of {format_number(number)} "
+                f"= {format_number(result)}"
+            )
+            print(calculation + "\n")
+            history.append(calculation)
+            last_answer = result
             continue
 
         if first_input == "ans":
+            
             if last_answer is None:
                 print("No previous answer yet.\n")
                 continue

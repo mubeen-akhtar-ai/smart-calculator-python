@@ -2,7 +2,7 @@
 
 import unittest
 
-from calculator import calculate, format_number
+from calculator import calculate, format_number, percentage_of
 
 
 class TestCalculator(unittest.TestCase):
@@ -35,6 +35,10 @@ class TestCalculator(unittest.TestCase):
     def test_format_number(self):
         self.assertEqual(format_number(15.0), "15")
         self.assertEqual(format_number(2.5), "2.5")
+    def test_percentage_of(self) :
+        self.assertEqual(percentage_of(200, 10), 20)
+        self.assertEqual(percentage_of(80, 50), 40)
+        self.assertEqual(percentage_of(500, 0), 0)
 
 
 if __name__ == "__main__":

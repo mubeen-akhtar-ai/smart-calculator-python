@@ -6,6 +6,7 @@ A Python calculator project by **Mubeen Akhtar**, built to master core programmi
 
 - Addition, subtraction, multiplication, and division
 - Power (`**`) and modulo/remainder (`%`)
+- Percentage calculation with the `percent` command
 - Decimal-number support
 - Invalid-input handling
 - Division-by-zero protection
@@ -41,6 +42,7 @@ Enter second number: 5
 ```
 
 Commands:
+- `percent` — calculate a percentage of a number, for example 10% of 200
 
 - `history` — show previous calculations
 - `clear` — clear history and previous answer
