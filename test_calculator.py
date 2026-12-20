@@ -1,0 +1,41 @@
+"""Tests for the Smart Calculator project."""
+
+import unittest
+
+from calculator import calculate, format_number
+
+
+class TestCalculator(unittest.TestCase):
+    def test_addition(self):
+        self.assertEqual(calculate(10, "+", 5), 15)
+
+    def test_subtraction(self):
+        self.assertEqual(calculate(10, "-", 15), -5)
+
+    def test_multiplication(self):
+        self.assertEqual(calculate(8, "*", 3), 24)
+
+    def test_division(self):
+        self.assertEqual(calculate(10, "/", 4), 2.5)
+
+    def test_power(self):
+        self.assertEqual(calculate(2, "**", 5), 32)
+
+    def test_modulo(self):
+        self.assertEqual(calculate(10, "%", 3), 1)
+
+    def test_divide_by_zero(self):
+        with self.assertRaises(ZeroDivisionError):
+            calculate(10, "/", 0)
+
+    def test_invalid_operator(self):
+        with self.assertRaises(ValueError):
+            calculate(10, "&", 5)
+
+    def test_format_number(self):
+        self.assertEqual(format_number(15.0), "15")
+        self.assertEqual(format_number(2.5), "2.5")
+
+
+if __name__ == "__main__":
+    unittest.main()
