@@ -16,6 +16,8 @@ Commands inside the calculator:
     q        -> quit
 """
 
+import math
+
 
 def add(a, b):
     return a + b
@@ -47,6 +49,12 @@ def percentage_of(number, percentage):
     """Return a percentage of a number. Example: 10% of 200 = 20."""
     return number * percentage / 100
 
+
+def square_root(number):
+    """Return the square root of a number. Example: sqrt(25) = 5."""
+    if number < 0:
+        raise ValueError("Cannot calculate square root of a negative number.")
+    return math.sqrt(number)
 OPERATIONS = {
     "+": add,
     "-": subtract,
@@ -105,7 +113,7 @@ def main():
     print("        SMART CALCULATOR")
     print("=" * 42)
     print("Operations: +  -  *  /  **  %")
-    print("Commands: percent | history | clear | ans | q\n")
+    print("Commands: sqrt | percent | history | clear | ans | q\n")
 
     while True:
         first_input = input("Enter first number (or command): ").strip().lower()
@@ -135,8 +143,20 @@ def main():
             history.append(calculation)
             last_answer = result
             continue
-
+        if first_input == "sqrt":
+            number = get_number("Enter the number: ")
+            try:
+                result = square_root(number)
+            except ValueError as error:
+                print(f"Error: {error}\n")
+                continue
+            calculation = f"sqrt({format_number(number)}) = {format_number(result)}"
+            print(calculation + "\n")
+            history.append(calculation)
+            last_answer = result
+            continue
         if first_input == "ans":
+            
             
             if last_answer is None:
                 print("No previous answer yet.\n")

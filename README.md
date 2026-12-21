@@ -7,6 +7,7 @@ A Python calculator project by **Mubeen Akhtar**, built to master core programmi
 - Addition, subtraction, multiplication, and division
 - Power (`**`) and modulo/remainder (`%`)
 - Percentage calculation with the `percent` command
+- Square-root calculation with the `sqrt` command
 - Decimal-number support
 - Invalid-input handling
 - Division-by-zero protection
@@ -42,6 +43,7 @@ Enter second number: 5
 ```
 
 Commands:
+- `sqrt` — calculate a square root, for example sqrt(25) = 5
 - `percent` — calculate a percentage of a number, for example 10% of 200
 
 - `history` — show previous calculations

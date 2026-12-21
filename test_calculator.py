@@ -2,7 +2,7 @@
 
 import unittest
 
-from calculator import calculate, format_number, percentage_of
+from calculator import calculate, format_number, percentage_of, square_root
 
 
 class TestCalculator(unittest.TestCase):
@@ -31,6 +31,12 @@ class TestCalculator(unittest.TestCase):
     def test_invalid_operator(self):
         with self.assertRaises(ValueError):
             calculate(10, "&", 5)
+    def test_square_root(self):
+        self.assertEqual(square_root(25), 5)
+        self.assertEqual(square_root(81), 9)
+        self.assertEqual(square_root(0), 0)
+        with self.assertRaises(ValueError):
+            square_root(-4)
 
     def test_format_number(self):
         self.assertEqual(format_number(15.0), "15")
