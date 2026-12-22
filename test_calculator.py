@@ -2,7 +2,7 @@
 
 import unittest
 
-from calculator import calculate, format_number, percentage_of, square_root
+from calculator import calculate, format_number, get_last_calculation, percentage_of, square_root
 
 
 class TestCalculator(unittest.TestCase):
@@ -38,6 +38,12 @@ class TestCalculator(unittest.TestCase):
         with self.assertRaises(ValueError):
             square_root(-4)
 
+    def test_get_last_calculation(self):
+        self.assertIsNone(get_last_calculation([]))
+        self.assertEqual(
+        get_last_calculation(["10 + 5 = 15", "sqrt(81) = 9"]),
+        "sqrt(81) = 9",
+    )
     def test_format_number(self):
         self.assertEqual(format_number(15.0), "15")
         self.assertEqual(format_number(2.5), "2.5")

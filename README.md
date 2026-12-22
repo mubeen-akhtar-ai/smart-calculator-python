@@ -8,6 +8,7 @@ A Python calculator project by **Mubeen Akhtar**, built to master core programmi
 - Power (`**`) and modulo/remainder (`%`)
 - Percentage calculation with the `percent` command
 - Square-root calculation with the `sqrt` command
+- View the most recent calculation with the `last` command
 - Decimal-number support
 - Invalid-input handling
 - Division-by-zero protection
@@ -47,6 +48,7 @@ Commands:
 - `percent` — calculate a percentage of a number, for example 10% of 200
 
 - `history` — show previous calculations
+- `last` — show only the most recent calculation
 - `clear` — clear history and previous answer
 - `ans` — use the previous answer as the first number
 - `q` — quit

@@ -55,6 +55,14 @@ def square_root(number):
     if number < 0:
         raise ValueError("Cannot calculate square root of a negative number.")
     return math.sqrt(number)
+
+def get_last_calculation(history):
+    """Return the most recent calculation, or None if history is empty."""
+    if not history:
+        return None
+    return history[-1]
+
+
 OPERATIONS = {
     "+": add,
     "-": subtract,
@@ -113,7 +121,7 @@ def main():
     print("        SMART CALCULATOR")
     print("=" * 42)
     print("Operations: +  -  *  /  **  %")
-    print("Commands: sqrt | percent | history | clear | ans | q\n")
+    print("Commands: sqrt | percent | history | last | clear | ans | q\n")
 
     while True:
         first_input = input("Enter first number (or command): ").strip().lower()
@@ -124,6 +132,14 @@ def main():
 
         if first_input == "history":
             show_history(history)
+            continue
+
+        if first_input == "last":
+            last_calculation = get_last_calculation(history)
+            if last_calculation is None:
+                print("No calculations yet.\n")
+            else:
+                print(f"Last calculation: {last_calculation}\n")
             continue
 
             if first_input == "clear":
